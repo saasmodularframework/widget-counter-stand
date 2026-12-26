@@ -12,7 +12,7 @@
       '<button class="wb close" data-act="close" title="' + t('close') + '" aria-label="' + t('close') + '">&#10005;</button>' +
       '<button class="wb" data-act="min" title="' + t('minRestore') + '" aria-label="' + t('minAria') + '">&#8211;</button>' +
       '<button class="wb" data-act="max" title="' + t('fullscreen') + '" aria-label="' + t('fullscreenAria') + '">&#9633;</button>' +
-      '</span><span class="tt">brochure-' + pad(s.id) + '.exe</span>' +
+      '</span><span class="tt">brochurized-widgets-' + pad(s.id) + '.exe</span>' +
       '<button class="wb bm" data-act="bm" aria-pressed="' + on + '" title="' + t(on ? 'bmRemove' : 'bmAdd') + '" aria-label="' + t('bmAria', { b: title }) + '">' + MARK + '</button></div>' +
       '<div class="win"><span class="icon">' + ICON + '</span>' +
       '<div class="body"><img src="example.gif" alt="' + t('alt') + '" width="240" height="180" draggable="false"></div></div>' +

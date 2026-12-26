@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: brochures-store-application
+    name: brochurized-widgets-store-application
     runtime: static
     buildCommand: npm run build
     staticPublishPath: build

@@ -3,7 +3,7 @@ const root = __dirname, out = path.join(root, 'build');
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'src'), out, { recursive: true });
 
-const site = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://brochures-store-application.vercel.app').replace(/\/$/, '');
+const site = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://brochurized-widgets-store-application.vercel.app').replace(/\/$/, '');
 
 let URLS = [];
 try { URLS = new Function('return ' + /var URLS = (\[[\s\S]*?\n  \]);/.exec(fs.readFileSync(path.join(root, 'src', 'common.js'), 'utf8'))[1])(); }
@@ -43,8 +43,8 @@ const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const GITHUB = 'https://github.com/saasmodularframework';
 const TITLES = ['Initial release', 'Naming and structure', 'States and functionality', 'Layout and responsiveness', 'Stable release'];
 const SPECS = [
-  'First published version of the brochure: card, link and basic page structure.',
-  'Names of files, titles and links reviewed and made consistent across the brochure.',
+  'First published version of the brochurized-widgets: card, link and basic page structure.',
+  'Names of files, titles and links reviewed and made consistent across the brochurized-widgets.',
   'Interface states (loading, empty, error) described and connected to the page.',
   'Layout adjusted for tablet and phone screens; light and dark themes aligned.',
   'Stable release: content, links and release notes reviewed and approved.'
@@ -58,7 +58,7 @@ function versionsFor(id) {
   return TITLES.map((title, k) => ({
     k, title, version: 'v1.' + k + '.0',
     date: new Date(base + k * step * 864e5).toISOString().slice(0, 10),
-    commit: crypto.createHash('sha1').update('brochure-' + id + '-v' + k).digest('hex').slice(0, 7),
+    commit: crypto.createHash('sha1').update('brochurized-widgets-' + id + '-v' + k).digest('hex').slice(0, 7),
     spec: SPECS[k], items: ITEMS
   })).reverse();
 }
@@ -86,7 +86,7 @@ if (fs.existsSync(tplPath)) {
   for (let id = 1; id <= COUNT; id++) {
     const vs = versionsFor(id);
     summary[id] = { version: vs[0].version, date: vs[0].date };
-    const html = tpl.replace(/\{\{PAD\}\}/g, num(id)).replace(/\{\{NUM\}\}/g, String(id).padStart(2, '0')).replace(/\{\{TITLE\}\}/g, 'Brochure ' + String(id).padStart(2, '0'))
+    const html = tpl.replace(/\{\{PAD\}\}/g, num(id)).replace(/\{\{NUM\}\}/g, String(id).padStart(2, '0')).replace(/\{\{TITLE\}\}/g, 'brochurized-widgets ' + String(id).padStart(2, '0'))
       .replace(/\{\{HREF\}\}/g, esc(URLS[id - 1] || '#'))
       .replace('{{VERSIONS}}', () => vs.map(versionHTML).join('\n        <hr class="rel-line">\n'));
     fs.writeFileSync(path.join(out, 'release-' + num(id) + '.html'), html);

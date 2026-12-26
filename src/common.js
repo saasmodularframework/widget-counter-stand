@@ -86,7 +86,7 @@
     'https://github.com/saasmodularframework/routes-dynamic-website', // 38
     'https://github.com/saasmodularframework/textual-jigsaw-application', // 39
     'https://github.com/saasmodularframework/charts-analytics-application', // 40
-    'https://brochures-store.vercel.app/', // 41
+    'https://brochurized-widgets-store.vercel.app/', // 41
     'https://github.com/saasmodularframework/reviews-system-microservices-application', // 42
     'https://github.com/saasmodularframework/java-springboot-application', // 43
     'https://github.com/saasmodularframework/stickers-transfer-application', // 44
@@ -143,7 +143,7 @@
   var sites = [];
   function mkSite(i) {
     return { id: i, href: URLS[i - 1], page: Math.ceil(i / 10), colors: CUSTOM[i] || TONES[ORDER[(i - 1) % 4]],
-      get title() { return I18N.t('brochure') + ' ' + pad(i); } };  
+      get title() { return I18N.t('brochurized-widgets') + ' ' + pad(i); } };  
   }
   for (var i = 1; i <= TOTAL; i++) sites.push(mkSite(i));
   window.BS = { sites: sites, pad: pad, releaseUrl: function (id) { return 'release-' + String(id).padStart(3, '0') + '.html'; } };
